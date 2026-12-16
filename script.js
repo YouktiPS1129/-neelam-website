@@ -294,7 +294,7 @@ document.getElementById("whatsappFloat").addEventListener(
     event.preventDefault();
 
     openWhatsApp(
-      "Hello NEELAM! I would like to know more about your jewellery collection."
+      "Hello NEELAM JEWELLERS! I would like to know more about your jewellery collection."
     );
 
   }
@@ -383,3 +383,414 @@ function updateContactDetails() {
 updateContactDetails();
 
 console.log("NEELAM Fine Jewellery website ready.");
+
+
+/* =========================================
+   NEELAM — CATEGORY PHOTO GALLERIES
+========================================= */
+
+(() => {
+
+  const gallery = document.getElementById("categoryGallery");
+  const grid = document.getElementById("galleryGrid");
+  const title = document.getElementById("galleryTitle");
+  const empty = document.getElementById("galleryEmpty");
+  const closeBtn = document.getElementById("galleryClose");
+  const backBtn = document.getElementById("galleryBack");
+
+  if (!gallery || !grid || !title) return;
+
+
+  /* CATEGORY CONFIGURATION */
+
+  const categories = {
+
+    necklaces: {
+      title: "Necklaces",
+      folder: "necklaces",
+      prefixes: ["Neelam_necklaces"]
+    },
+
+    earrings: {
+      title: "Earrings",
+      folder: "earrings",
+      prefixes: ["Neelam_ear"]
+    },
+
+    rings: {
+      title: "Rings",
+      folder: "rings",
+      prefixes: ["NEELAM_RING"]
+    },
+
+    bangles: {
+      title: "Bangles & Bracelets",
+      folder: "BANGLES",
+      prefixes: ["Neelam_BANGLE"]
+    }
+
+  };
+
+
+  let previousFocus = null;
+
+
+  /* FIND CATEGORY IMAGES */
+
+  function tryImage(folder, prefix, number) {
+
+    const numbers = [
+      String(number).padStart(2, "0"),
+      String(number)
+    ];
+
+    const extensions = [
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".webp"
+    ];
+
+    return new Promise(resolve => {
+
+      const candidates = [];
+
+      numbers.forEach(n => {
+
+        extensions.forEach(ext => {
+
+          candidates.push(
+            `images/${folder}/${prefix}_${n}${ext}`
+          );
+
+        });
+
+      });
+
+      let index = 0;
+
+      const img = new Image();
+
+      img.onload = () => resolve(img);
+
+      img.onerror = () => {
+
+        index++;
+
+        if (index >= candidates.length) {
+
+          resolve(null);
+
+          return;
+
+        }
+
+        img.src = candidates[index];
+
+      };
+
+      img.src = candidates[index];
+
+    });
+
+  }
+
+
+  /* FULL PHOTO VIEWER */
+
+  const viewer = document.createElement("div");
+
+  viewer.className = "category-photo-viewer";
+
+  viewer.setAttribute("role", "dialog");
+
+  viewer.setAttribute("aria-modal", "true");
+
+  const viewerImg = document.createElement("img");
+
+  const viewerClose = document.createElement("button");
+
+  viewerClose.type = "button";
+
+  viewerClose.setAttribute(
+    "aria-label",
+    "Close photo preview"
+  );
+
+  viewerClose.textContent = "×";
+
+  viewer.append(viewerImg, viewerClose);
+
+  document.body.appendChild(viewer);
+
+
+  /* NEELAM PY SIGNATURE TRANSITION */
+
+  const pyTransition = document.createElement("div");
+
+  pyTransition.className = "py-transition";
+
+  pyTransition.innerHTML = '<div class="py-transition-content"><strong>Y</strong><small>11:29</small></div>';
+
+  pyTransition.setAttribute("aria-hidden", "true");
+
+  document.body.appendChild(pyTransition);
+
+
+  /* CLOSE PHOTO VIEWER */
+
+  function closeViewer() {
+
+    viewer.classList.remove("is-open");
+
+    viewerImg.removeAttribute("src");
+
+  }
+
+
+  /* OPEN PHOTO VIEWER */
+
+  function openViewer(src, alt) {
+
+    viewerImg.src = src;
+
+    viewerImg.alt = alt;
+
+    viewer.classList.add("is-open");
+
+    viewerClose.focus();
+
+  }
+
+
+  /* =========================================
+     OPEN SELECTED CATEGORY
+  ========================================= */
+
+  async function openCategory(key) {
+
+    const category = categories[key];
+
+    if (!category) return;
+
+
+    /* PY SIGNATURE OPENING ANIMATION */
+
+    document.body.style.overflow = "hidden";
+
+    pyTransition.classList.remove("is-active");
+
+    void pyTransition.offsetWidth;
+
+    pyTransition.classList.add("is-active");
+
+    await new Promise(resolve => setTimeout(resolve, 760));
+
+    pyTransition.classList.remove("is-active");
+
+
+    /* REMEMBER PREVIOUS FOCUS */
+
+    previousFocus = document.activeElement;
+
+
+    /* UPDATE CATEGORY TITLE */
+
+    title.textContent = category.title;
+
+
+    /* IMPORTANT FIX:
+       CLEAR OLD CATEGORY PHOTOS BEFORE LOADING NEW ONES.
+       THIS PREVENTS PHOTOS FROM DIFFERENT CATEGORIES MIXING.
+    */
+
+    grid.innerHTML = "";
+
+    grid.classList.remove("is-ready");
+
+
+    /* RESET EMPTY MESSAGE */
+
+    if (empty) {
+      empty.hidden = true;
+    }
+
+
+    /* OPEN GALLERY */
+
+    gallery.classList.add("is-open");
+
+    gallery.setAttribute("aria-hidden", "false");
+
+    document.body.style.overflow = "hidden";
+
+    closeBtn?.focus();
+
+
+    /* LOAD ONLY SELECTED CATEGORY IMAGES */
+
+    let found = 0;
+
+    for (let number = 1; number <= 60; number++) {
+
+      let result = null;
+
+      for (const prefix of category.prefixes) {
+
+        result = await tryImage(
+          category.folder,
+          prefix,
+          number
+        );
+
+        if (result) break;
+
+      }
+
+      if (!result) continue;
+
+
+      found++;
+
+
+      /* CREATE IMAGE TILE */
+
+      const tile = document.createElement("button");
+
+      tile.type = "button";
+
+      tile.className = "category-gallery-item";
+
+      tile.setAttribute(
+        "aria-label",
+        `View ${category.title} photo ${number}`
+      );
+
+
+      const img = document.createElement("img");
+
+      img.src = result.src;
+
+      img.alt = `${category.title} ${number}`;
+
+      img.loading = "lazy";
+
+
+      tile.appendChild(img);
+
+
+      /* OPEN FULL IMAGE ON CLICK */
+
+      tile.addEventListener("click", () => {
+
+        openViewer(result.src, img.alt);
+
+      });
+
+
+      grid.appendChild(tile);
+
+    }
+
+
+    /* SHOW EMPTY MESSAGE IF NO PHOTOS FOUND */
+
+    if (found === 0 && empty) {
+
+      empty.hidden = false;
+
+    }
+
+
+    /* SHOW GALLERY GRID */
+
+    requestAnimationFrame(() => {
+
+      grid.classList.add("is-ready");
+
+    });
+
+  }
+
+
+  /* =========================================
+     CLOSE CATEGORY GALLERY
+  ========================================= */
+
+  function closeGallery() {
+
+    gallery.classList.remove("is-open");
+
+    gallery.setAttribute("aria-hidden", "true");
+
+    document.body.style.overflow = "";
+
+    if (previousFocus && previousFocus.focus) {
+
+      previousFocus.focus();
+
+    }
+
+  }
+
+
+  /* =========================================
+     CATEGORY CARD CLICK EVENTS
+  ========================================= */
+
+  document.querySelectorAll("[data-gallery]").forEach(card => {
+
+    card.addEventListener("click", event => {
+
+      event.preventDefault();
+
+      openCategory(card.dataset.gallery);
+
+    });
+
+  });
+
+
+  /* =========================================
+     GALLERY BUTTON EVENTS
+  ========================================= */
+
+  closeBtn?.addEventListener("click", closeGallery);
+
+  backBtn?.addEventListener("click", closeGallery);
+
+
+  /* PHOTO VIEWER CLOSE */
+
+  viewerClose.addEventListener("click", closeViewer);
+
+  viewer.addEventListener("click", event => {
+
+    if (event.target === viewer) {
+
+      closeViewer();
+
+    }
+
+  });
+
+
+  /* ESCAPE KEY SUPPORT */
+
+  document.addEventListener("keydown", event => {
+
+    if (event.key !== "Escape") return;
+
+    if (viewer.classList.contains("is-open")) {
+
+      closeViewer();
+
+    } else if (gallery.classList.contains("is-open")) {
+
+      closeGallery();
+
+    }
+
+  });
+
+})();

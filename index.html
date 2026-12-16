@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f7f5ef">
   <meta name="description" content="Discover timeless gold jewellery and elegant designs at NEELAM Fine Jewellery.">
-  <title>NEELAM | JEWELLAEIES</title>
+  <title>NEELAM | JEWELLARIES</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +20,7 @@
   <div class="loader" id="loader">
     <div class="loader-brand">NEELAM</div>
     <div class="loader-line"></div>
-    <span>JEWELLAEIES</span>
+    <span>JEWELLARIES</span>
   </div>
 
   <div class="scroll-progress" id="progress"></div>
@@ -39,7 +39,7 @@
 
     <a href="#home" class="brand">
       <span>NEELAM</span>
-      <small>JEWELLAEIES</small>
+      <small>JEWELLARIES</small>
     </a>
 
     <nav class="desktop-nav">
@@ -95,25 +95,35 @@
       </div>
 
       <div class="hero-visual reveal">
-        <div class="hero-image">
-          <img
-            src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1600&q=85"
-            alt="Luxury gold jewellery"
-            fetchpriority="high"
-          >
-        </div>
+        
+<div class="hero-image hero-gallery">
 
-        <div class="hero-glass">
-          <span>THE NEELAM EDIT</span>
-          <strong>Elegance, redefined.</strong>
-          <small>DISCOVER SOMETHING BEAUTIFUL</small>
-        </div>
+  <img
+    class="hero-photo hero-photo-main"
+    src="images/hero-main.jpg"
+    alt="NEELAM signature jewellery"
+    fetchpriority="high"
+  >
 
-        <div class="hero-index">01 — SIGNATURE COLLECTION</div>
-      </div>
+  <img
+    class="hero-photo hero-photo-secondary"
+    src="images/hero-second.jpg"
+    alt="NEELAM fine jewellery"
+  >
 
-      <div class="scroll-indicator">
-        SCROLL TO EXPLORE <span>↓</span>
+  <img
+    class="hero-photo hero-photo-third"
+    src="images/hero-third.jpg"
+    alt="NEELAM elegant jewellery"
+  >
+
+  <div class="hero-gallery-caption">
+    <span>THE NEELAM COLLECTION</span>
+    <strong>Beauty in every detail.</strong>
+  </div>
+
+</div>
+
       </div>
 
     </section>
@@ -145,7 +155,7 @@
 
       <div class="collection-grid">
 
-        <a href="#featured" class="collection-card large reveal">
+        <a href="#collections" class="collection-card large reveal" data-gallery="necklaces">
           <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1200&q=85" alt="Gold necklaces" loading="lazy">
           <div class="collection-info">
             <small>01 / EVERYDAY ELEGANCE</small>
@@ -154,7 +164,7 @@
           </div>
         </a>
 
-        <a href="#featured" class="collection-card reveal">
+        <a href="#collections" class="collection-card reveal" data-gallery="earrings">
           <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=900&q=85" alt="Gold earrings" loading="lazy">
           <div class="collection-info">
             <small>02 / LITTLE DETAILS</small>
@@ -163,7 +173,7 @@
           </div>
         </a>
 
-        <a href="#featured" class="collection-card reveal">
+        <a href="#collections" class="collection-card reveal" data-gallery="rings">
           <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=900&q=85" alt="Gold rings" loading="lazy">
           <div class="collection-info">
             <small>03 / MADE FOR YOU</small>
@@ -172,7 +182,7 @@
           </div>
         </a>
 
-        <a href="#featured" class="collection-card wide reveal">
+        <a href="#collections" class="collection-card wide reveal" data-gallery="bangles">
           <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1200&q=85" alt="Gold bangles" loading="lazy">
           <div class="collection-info">
             <small>04 / TIMELESS STATEMENTS</small>
@@ -387,6 +397,29 @@
   </a>
 
   <div class="toast" id="toast">Opening WhatsApp enquiry...</div>
+
+  <!-- CATEGORY PHOTO GALLERY -->
+  <section class="category-gallery" id="categoryGallery"
+           aria-hidden="true" aria-label="Collection photos">
+
+    <div class="category-gallery-top">
+      <button type="button" class="category-gallery-back" id="galleryBack">
+        ← BACK TO COLLECTIONS
+      </button>
+
+      <h2 id="galleryTitle"></h2>
+
+      <button type="button" class="category-gallery-close" id="galleryClose"
+              aria-label="Close gallery">✕</button>
+    </div>
+
+    <div class="category-gallery-grid" id="galleryGrid"></div>
+
+    <p class="category-gallery-empty" id="galleryEmpty" hidden>
+      No photos found in this collection yet.
+    </p>
+
+  </section>
 
   <script src="script.js"></script>
 </body>
