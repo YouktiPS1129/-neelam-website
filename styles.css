@@ -1530,3 +1530,30 @@ img {
     aspect-ratio: 4 / 5;
   }
 }
+
+/* NEELAM — Tablet full-width correction */
+@media (min-width: 701px) and (max-width: 1200px) {
+  html,
+  body {
+    width: 100%;
+    min-width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+
+  body > *,
+  main,
+  .header,
+  .mobile-nav,
+  .footer {
+    width: 100%;
+    max-width: none;
+  }
+
+  .hero,
+  .section,
+  .bridal {
+    width: 100%;
+    max-width: none;
+  }
+}
