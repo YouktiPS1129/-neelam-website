@@ -8,9 +8,9 @@ const NEELAM = {
 
   name: "NEELAM",
 
-  phone: "981990685",
+  phone: "9819950685",
 
-  whatsapp: "",
+  whatsapp: "9819950685",
 
   email: "pradeepanchaliya5@gmil.com",
 
