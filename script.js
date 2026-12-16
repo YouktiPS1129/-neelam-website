@@ -433,6 +433,7 @@ console.log("NEELAM Fine Jewellery website ready.");
 
 
   let previousFocus = null;
+  let galleryLoadId = 0;
 
 
   /* FIND CATEGORY IMAGES */
@@ -573,6 +574,9 @@ console.log("NEELAM Fine Jewellery website ready.");
 
     if (!category) return;
 
+    // Invalidate any category load or transition that was started earlier.
+    const currentLoadId = ++galleryLoadId;
+
 
     /* PY SIGNATURE OPENING ANIMATION */
 
@@ -585,6 +589,9 @@ console.log("NEELAM Fine Jewellery website ready.");
     pyTransition.classList.add("is-active");
 
     await new Promise(resolve => setTimeout(resolve, 760));
+
+    // A newer category click or Back/Close makes this opening obsolete.
+    if (currentLoadId !== galleryLoadId) return;
 
     pyTransition.classList.remove("is-active");
 
@@ -643,6 +650,9 @@ console.log("NEELAM Fine Jewellery website ready.");
           number
         );
 
+        // Stop this old scan before it can append into the current gallery.
+        if (currentLoadId !== galleryLoadId) return;
+
         if (result) break;
 
       }
@@ -693,6 +703,9 @@ console.log("NEELAM Fine Jewellery website ready.");
     }
 
 
+    // Do not let an obsolete scan update the current gallery state.
+    if (currentLoadId !== galleryLoadId) return;
+
     /* SHOW EMPTY MESSAGE IF NO PHOTOS FOUND */
 
     if (found === 0 && empty) {
@@ -706,6 +719,8 @@ console.log("NEELAM Fine Jewellery website ready.");
 
     requestAnimationFrame(() => {
 
+      if (currentLoadId !== galleryLoadId) return;
+
       grid.classList.add("is-ready");
 
     });
@@ -718,6 +733,10 @@ console.log("NEELAM Fine Jewellery website ready.");
   ========================================= */
 
   function closeGallery() {
+
+    // Cancel any pending transition or image scan.
+    galleryLoadId++;
+    pyTransition.classList.remove("is-active");
 
     gallery.classList.remove("is-open");
 
