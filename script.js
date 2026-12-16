@@ -8,19 +8,19 @@ const NEELAM = {
 
   name: "NEELAM",
 
-  phone: "",
+  phone: "981990685",
 
   whatsapp: "",
 
-  email: "neelam@gmail.com",
+  email: "pradeepanchaliya5@gmil.com",
 
-  instagram: "",
+  instagram: "neelam_jewellaries",
 
-  address: "",
+  address: "06, Kuber Apartment, Joshi Ali, Old Panvel, Navi Mumbai - 410206, Maharashtra, India",
 
-  maps: "",
+  maps: "https://maps.app.goo.gl/Ci1QVzinxn2SfwQb9",
 
-  openingHours: "Please contact us for timings"
+  openingHours: "10:00 AM - 8:30 PM",
 
 };
 
