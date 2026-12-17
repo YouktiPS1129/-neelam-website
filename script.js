@@ -401,34 +401,30 @@ console.log("NEELAM Fine Jewellery website ready.");
   if (!gallery || !grid || !title) return;
 
 
-  /* CATEGORY CONFIGURATION */
+  /* CATEGORY CONFIGURATION — MATCHES YOUR ACTUAL images FOLDERS */
 
   const categories = {
-
     necklaces: {
-      title: "Necklaces",
-      folder: "necklaces",
-      prefixes: ["Neelam_necklaces"]
+      title: "Necklaces", folder: "NECK", prefixes: ["NEELAM_NECK"]
     },
-
     earrings: {
-      title: "Earrings",
-      folder: "earrings",
-      prefixes: ["Neelam_ear"]
+      title: "Earrings", folder: "EAR", prefixes: ["NEELAM_EAR"]
     },
-
     rings: {
-      title: "Rings",
-      folder: "rings",
-      prefixes: ["NEELAM_RING"]
+      title: "Rings", folder: "rings", prefixes: ["NEELAM_RING"]
     },
-
     bangles: {
-      title: "Bangles & Bracelets",
-      folder: "BANGLES",
-      prefixes: ["Neelam_BANGLE"]
+      title: "Bangles", folder: "BANGLES", prefixes: ["NEELAM_BANGLES", "Neelam_BANGLE"]
+    },
+    bracelets: {
+      title: "Bracelets", folder: "bracelet", prefixes: ["NEELAM_bracelet"]
+    },
+    mangalsutra: {
+      title: "Mangalsutra & Pendants", folder: "mgs pendent", prefixes: ["NEELAM_mgs_pendent"]
+    },
+    sets: {
+      title: "Sets", folder: "set", prefixes: ["NEELAM_set_00"], startAt: 11, compact: true
     }
-
   };
 
 
@@ -438,62 +434,31 @@ console.log("NEELAM Fine Jewellery website ready.");
 
   /* FIND CATEGORY IMAGES */
 
-  function tryImage(folder, prefix, number) {
-
-    const numbers = [
-      String(number).padStart(2, "0"),
-      String(number)
-    ];
-
-    const extensions = [
-      ".png",
-      ".jpg",
-      ".jpeg",
-      ".webp"
-    ];
+  function tryImage(folder, prefix, number, compact = false) {
+    const suffixes = compact
+      ? [String(number).padStart(2, "0")]
+      : [String(number).padStart(2, "0"), String(number), String(number).padStart(3, "0")];
+    const extensions = [".png", ".jpg", ".jpeg", ".webp"];
 
     return new Promise(resolve => {
-
       const candidates = [];
-
-      numbers.forEach(n => {
-
+      suffixes.forEach(suffix => {
         extensions.forEach(ext => {
-
-          candidates.push(
-            `images/${folder}/${prefix}_${n}${ext}`
-          );
-
+          candidates.push(`images/${folder}/${prefix}${compact ? "" : "_"}${suffix}${ext}`);
         });
-
+        // Also support the user's existing ring filenames, e.g. NEELAM_RING_.png06.png.
+        candidates.push(`images/${folder}/${prefix}_.png${suffix}.png`);
       });
-
       let index = 0;
-
       const img = new Image();
-
       img.onload = () => resolve(img);
-
       img.onerror = () => {
-
         index++;
-
-        if (index >= candidates.length) {
-
-          resolve(null);
-
-          return;
-
-        }
-
+        if (index >= candidates.length) return resolve(null);
         img.src = candidates[index];
-
       };
-
       img.src = candidates[index];
-
     });
-
   }
 
 
@@ -638,7 +603,8 @@ console.log("NEELAM Fine Jewellery website ready.");
 
     let found = 0;
 
-    for (let number = 1; number <= 60; number++) {
+    const firstNumber = category.startAt || 1;
+    for (let number = firstNumber; number <= 60; number++) {
 
       let result = null;
 
@@ -647,7 +613,8 @@ console.log("NEELAM Fine Jewellery website ready.");
         result = await tryImage(
           category.folder,
           prefix,
-          number
+          number,
+          !!category.compact
         );
 
         // Stop this old scan before it can append into the current gallery.

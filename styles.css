@@ -2160,3 +2160,464 @@ img {
     opacity: 0;
   }
 }
+
+
+/* Additional collection cards flow naturally without changing the original card styling. */
+.collection-grid { grid-auto-rows: 310px; }
+@media (max-width: 900px) { .collection-grid { grid-auto-rows: 270px; } }
+@media (max-width: 700px) { .collection-grid { grid-auto-rows: 210px; } }
+
+
+/* =====================================================
+   NEELAM — RESPONSIVE FINISHING PASS
+   Original JavaScript and website features untouched.
+===================================================== */
+
+/* TABLETS */
+@media screen and (min-width: 701px) and (max-width: 1024px) {
+  .header {
+    height: 78px;
+    padding-inline: 4%;
+  }
+
+  .desktop-nav {
+    gap: clamp(14px, 2.2vw, 25px);
+  }
+
+  .desktop-nav a {
+    font-size: 10px;
+  }
+
+  .brand {
+    font-size: 23px;
+    letter-spacing: 4px;
+  }
+
+  .header-cta {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .hero {
+    min-height: 570px;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 4%;
+    padding: 60px 5% 80px;
+  }
+
+  .hero-title {
+    font-size: clamp(43px, 5.3vw, 62px);
+  }
+
+  .hero-image.hero-gallery {
+    height: clamp(360px, 48vw, 470px);
+  }
+
+  .hero-glass {
+    left: -22px;
+    min-width: 190px;
+    padding: 18px 20px;
+  }
+
+  .section {
+    padding: 85px 5.5%;
+  }
+
+  .collection-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-auto-rows: clamp(220px, 27vw, 280px);
+    gap: 13px;
+  }
+
+  .collection-card.large {
+    grid-row: span 2;
+  }
+
+  .collection-card.wide {
+    grid-column: span 2;
+  }
+
+  .collection-info {
+    left: 18px;
+    bottom: 18px;
+  }
+
+  .collection-info h3 {
+    font-size: clamp(22px, 2.5vw, 29px);
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 18px;
+  }
+
+  .product-image {
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+
+  .story {
+    gap: 6%;
+  }
+
+  .story-image {
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+
+  .contact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .category-gallery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+/* PHONES */
+@media screen and (max-width: 700px) {
+  html {
+    scroll-padding-top: 78px;
+  }
+
+  body {
+    min-width: 320px;
+    overflow-x: clip;
+  }
+
+  .announcement {
+    padding: 9px 8px;
+    font-size: 7px;
+    letter-spacing: 1.1px;
+  }
+
+  .header {
+    height: 68px;
+    padding-inline: 17px;
+  }
+
+  .brand {
+    font-size: 21px;
+    letter-spacing: 4px;
+  }
+
+  .brand small {
+    font-size: 7px;
+    letter-spacing: 3px;
+  }
+
+  .menu-toggle {
+    min-width: 36px;
+    min-height: 42px;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .mobile-nav {
+    top: 68px;
+  }
+
+  .hero {
+    padding: 44px 20px 58px;
+    gap: 30px;
+  }
+
+  .hero-title {
+    font-size: clamp(40px, 10.5vw, 54px);
+    line-height: 1.08;
+  }
+
+  .hero-description {
+    max-width: 100%;
+    font-size: 12px;
+    line-height: 1.85;
+  }
+
+  .hero-buttons {
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .hero-buttons .btn {
+    padding: 13px 15px;
+    gap: 12px;
+    font-size: 9px;
+  }
+
+  .hero-image.hero-gallery {
+    height: clamp(300px, 94vw, 390px);
+  }
+
+  .hero-glass {
+    left: 8px;
+    bottom: 15px;
+    min-width: 0;
+    max-width: 75%;
+    padding: 13px 15px;
+  }
+
+  .hero-glass strong {
+    font-size: 16px;
+  }
+
+  .section {
+    padding: 62px 20px;
+  }
+
+  .intro h2,
+  .contact-heading h2 {
+    font-size: clamp(34px, 9vw, 42px);
+  }
+
+  .section-heading {
+    margin-bottom: 28px;
+    gap: 12px;
+  }
+
+  .section-heading h2 {
+    font-size: clamp(31px, 8vw, 39px);
+  }
+
+  .section-heading > p {
+    font-size: 10px;
+  }
+
+  .collection-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-auto-rows: clamp(155px, 48vw, 205px);
+    gap: 9px;
+  }
+
+  .collection-card.large {
+    grid-column: span 2;
+    grid-row: auto;
+  }
+
+  .collection-card.wide {
+    grid-column: span 2;
+  }
+
+  .collection-info {
+    left: 11px;
+    bottom: 12px;
+    gap: 5px;
+  }
+
+  .collection-info small,
+  .collection-info > span {
+    font-size: 6px;
+    letter-spacing: 1.1px;
+  }
+
+  .collection-info h3 {
+    font-size: clamp(17px, 5vw, 22px);
+    line-height: 1.1;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 11px;
+  }
+
+  .product-image {
+    height: auto;
+    aspect-ratio: 3 / 4;
+  }
+
+  .product-details {
+    gap: 6px;
+    padding: 12px 0;
+  }
+
+  .product-details h3 {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .product-details p {
+    font-size: 7px;
+    line-height: 1.5;
+  }
+
+  .product-enquire {
+    opacity: 1;
+    transform: none;
+    padding: 9px 5px;
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .story {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .story-image {
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+
+  .story h2 {
+    font-size: clamp(34px, 9vw, 43px);
+  }
+
+  .bridal {
+    min-height: 470px;
+  }
+
+  .bridal-content {
+    padding: 55px 22px;
+  }
+
+  .bridal h2 {
+    font-size: clamp(37px, 10vw, 47px);
+  }
+
+  .contact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .contact-card {
+    min-width: 0;
+    min-height: 175px;
+    padding: 14px 11px;
+  }
+
+  .contact-card strong {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-action {
+    font-size: 6px;
+    letter-spacing: .8px;
+  }
+
+  .footer {
+    padding: 48px 20px 22px;
+  }
+
+  .footer-links,
+  .footer-socials {
+    gap: 17px;
+  }
+
+  .footer-bottom {
+    align-items: center;
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  .category-gallery {
+    padding: 20px 16px 35px;
+  }
+
+  .category-gallery-top {
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    padding-bottom: 16px;
+    margin-bottom: 18px;
+  }
+
+  .category-gallery-top h2 {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    font-size: 27px;
+  }
+
+  .category-gallery-back {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+    font-size: 9px;
+    min-height: 40px;
+  }
+
+  .category-gallery-close {
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  .category-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .category-gallery-item img {
+    aspect-ratio: 4 / 5;
+  }
+
+  .category-photo-viewer {
+    padding: 12px;
+  }
+
+  .category-photo-viewer img {
+    max-width: 96vw;
+    max-height: 82dvh;
+  }
+
+  .category-photo-viewer button {
+    top: 12px;
+    right: 12px;
+    width: 42px;
+    height: 42px;
+  }
+
+  .whatsapp-float {
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    padding: 11px 15px;
+    font-size: 9px;
+  }
+}
+
+/* VERY NARROW PHONES */
+@media screen and (max-width: 380px) {
+  .hero-buttons {
+    flex-wrap: wrap;
+  }
+
+  .collection-grid {
+    grid-auto-rows: 155px;
+  }
+
+  .collection-info h3 {
+    font-size: 17px;
+  }
+
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-card {
+    min-height: 145px;
+  }
+}
+
+/* LANDSCAPE PHONES AND SMALL TABLETS */
+@media screen and (min-width: 701px) and (max-width: 900px)
+and (orientation: landscape) {
+  .hero {
+    min-height: 480px;
+    padding-top: 40px;
+    padding-bottom: 55px;
+  }
+
+  .hero-image.hero-gallery {
+    height: 390px;
+  }
+}
+
+/* DISPLAY CUTOUT SUPPORT */
+@supports (padding: max(0px)) {
+  .header {
+    padding-left: max(17px, env(safe-area-inset-left));
+    padding-right: max(17px, env(safe-area-inset-right));
+  }
+}

@@ -1,0 +1,26 @@
+NEELAM COLLECTION IMAGE FOLDERS
+
+Keep your existing folder names exactly as shown (including uppercase and the space):
+
+images/
+  bracelet/
+  RING/
+  BANGLES/
+  EAR/
+  NECK/
+  mgs pendent/
+  set/
+
+Recommended image names (3-digit sequence):
+  bracelet/NEELAM_bracelet_001.jpg
+  RING/NEELAM_RING_001.jpg
+  BANGLES/NEELAM_BANGLES_001.jpg
+  EAR/NEELAM_EAR_001.jpg
+  NECK/NEELAM_NECK_001.jpg
+  mgs pendent/NEELAM_mgs_pendent_001.jpg
+  set/NEELAM_set_001.jpg
+
+Use _002, _003, etc. for additional photos. JPG, JPEG, PNG and WEBP are supported.
+The gallery checks several common prefix variations, but the recommended names above are the reliable standard.
+
+IMPORTANT: Do not rename or delete your folders. The folder names in this setup are case-sensitive on many web hosts.

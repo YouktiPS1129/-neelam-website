@@ -1,0 +1,27 @@
+NEELAM — IMAGE FOLDER SETUP
+
+1) SETS COLLECTION
+Folder: images/sets/
+First image: NEELAM_Sets_001.jpg
+Next images:  NEELAM_Sets_002.jpg, NEELAM_Sets_003.jpg, etc.
+Supported: .jpg, .jpeg, .png, .webp
+For compatibility, the website also checks the older images/set/ folder.
+
+2) THE NEELAM EDIT — NEW EXPANDABLE EDITORIAL GALLERY
+Create folder: images/the-edit/
+Add images using this exact sequence:
+NEELAM_Edit_001.jpg
+NEELAM_Edit_002.jpg
+NEELAM_Edit_003.jpg
+NEELAM_Edit_004.jpg
+...up to NEELAM_Edit_060.jpg
+
+Supported extensions: .jpg, .jpeg, .png, .webp
+The website automatically detects numbered images and displays them in the gallery.
+If no Edit photos exist yet, three premium branded placeholders remain visible.
+Click any uploaded image on the website to open the full-size photo viewer.
+
+IMPORTANT
+Keep your existing images/ folders and all existing filenames unchanged.
+Only add the new images/the-edit/ folder and the new numbered files.
+Replace your existing index.html, styles.css and script.js with the updated files.
