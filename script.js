@@ -496,7 +496,7 @@ console.log("NEELAM Fine Jewellery website ready.");
 
   pyTransition.className = "py-transition";
 
-  pyTransition.innerHTML = '<div class="py-transition-content"><strong>Neelam</strong><small>1996</small></div>';
+  pyTransition.innerHTML = '<div class="py-transition-content"><strong>Neelam</strong><small>1997</small></div>';
 
   pyTransition.setAttribute("aria-hidden", "true");
 
