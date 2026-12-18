@@ -1,27 +1,17 @@
 
 /* =========================================
    NEELAM — WEBSITE CONFIGURATION
-   EDIT YOUR BUSINESS DETAILS HERE
 ========================================= */
 
 const NEELAM = {
-
   name: "NEELAM",
-
   phone: "9819950685",
-
   whatsapp: "9819950685",
-
   email: "pradeepanchaliya5@gmil.com",
-
   instagram: "neelam_jewellaries",
-
   address: "06, Kuber Apartment, Joshi Ali, Old Panvel, Navi Mumbai - 410206, Maharashtra, India",
-
   maps: "https://maps.app.goo.gl/Ci1QVzinxn2SfwQb9",
-
   openingHours: "10:00 AM - 8:30 PM",
-
 };
 
 
@@ -30,13 +20,11 @@ const NEELAM = {
 ========================================= */
 
 window.addEventListener("load", () => {
-
   const loader = document.getElementById("loader");
 
   setTimeout(() => {
     loader?.classList.add("hidden");
   }, 700);
-
 });
 
 
@@ -56,23 +44,15 @@ const menuToggle = document.getElementById("menuToggle");
 const mobileNav = document.getElementById("mobileNav");
 
 menuToggle.addEventListener("click", () => {
-
   const isOpen = mobileNav.classList.toggle("open");
-
   menuToggle.setAttribute("aria-expanded", String(isOpen));
-
 });
 
 mobileNav.querySelectorAll("a").forEach(link => {
-
   link.addEventListener("click", () => {
-
     mobileNav.classList.remove("open");
-
     menuToggle.setAttribute("aria-expanded", "false");
-
   });
-
 });
 
 
@@ -83,12 +63,10 @@ mobileNav.querySelectorAll("a").forEach(link => {
 const header = document.getElementById("header");
 
 function updateHeader() {
-
   header.classList.toggle(
     "scrolled",
     window.scrollY > 50
   );
-
 }
 
 window.addEventListener("scroll", updateHeader, {
@@ -105,7 +83,6 @@ updateHeader();
 const progress = document.getElementById("progress");
 
 function updateProgress() {
-
   const height =
     document.documentElement.scrollHeight -
     window.innerHeight;
@@ -115,7 +92,6 @@ function updateProgress() {
     : 0;
 
   progress.style.width = percentage + "%";
-
 }
 
 window.addEventListener("scroll", updateProgress, {
@@ -136,22 +112,14 @@ const reducedMotion = window.matchMedia(
 ).matches;
 
 if ("IntersectionObserver" in window && !reducedMotion) {
-
   const revealObserver = new IntersectionObserver(
     (entries, observer) => {
-
       entries.forEach(entry => {
-
         if (entry.isIntersecting) {
-
           entry.target.classList.add("visible");
-
           observer.unobserve(entry.target);
-
         }
-
       });
-
     },
     {
       threshold: 0.08,
@@ -164,11 +132,9 @@ if ("IntersectionObserver" in window && !reducedMotion) {
   });
 
 } else {
-
   revealElements.forEach(element => {
     element.classList.add("visible");
   });
-
 }
 
 
@@ -183,21 +149,17 @@ if (
   window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
   !reducedMotion
 ) {
-
   let x = 0;
   let y = 0;
   let currentX = 0;
   let currentY = 0;
 
   window.addEventListener("mousemove", event => {
-
     x = event.clientX;
     y = event.clientY;
-
   }, { passive: true });
 
   function animateCursor() {
-
     currentX += (x - currentX) * 0.12;
     currentY += (y - currentY) * 0.12;
 
@@ -205,11 +167,9 @@ if (
     cursor.style.top = currentY + "px";
 
     requestAnimationFrame(animateCursor);
-
   }
 
   animateCursor();
-
 }
 
 
@@ -224,27 +184,21 @@ if (
   window.matchMedia("(min-width: 900px)").matches &&
   !reducedMotion
 ) {
-
   let scheduled = false;
 
   window.addEventListener("scroll", () => {
-
     if (scheduled) return;
 
     scheduled = true;
 
     requestAnimationFrame(() => {
-
       const movement = Math.min(window.scrollY * 0.08, 45);
 
       heroImage.style.translate = `0 ${movement}px`;
 
       scheduled = false;
-
     });
-
   }, { passive: true });
-
 }
 
 
@@ -253,50 +207,39 @@ if (
 ========================================= */
 
 function openWhatsApp(message) {
-
   const number = NEELAM.whatsapp.replace(/\D/g, "");
 
   if (!number) {
-
     alert(
       "WhatsApp number is not configured yet. Please add it in script.js."
     );
-
     return;
-
   }
 
   const url =
     `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 
   window.open(url, "_blank", "noopener,noreferrer");
-
 }
 
 document.querySelectorAll(".product-enquire").forEach(button => {
-
   button.addEventListener("click", () => {
-
     const product = button.dataset.product;
 
     openWhatsApp(
       `Hello NEELAM! I am interested in ${product}. Please share its availability, weight and current price.`
     );
-
   });
-
 });
 
 document.getElementById("whatsappFloat").addEventListener(
   "click",
   event => {
-
     event.preventDefault();
 
     openWhatsApp(
       "Hello NEELAM JEWELLERS! I would like to know more about your jewellery collection."
     );
-
   }
 );
 
@@ -306,7 +249,6 @@ document.getElementById("whatsappFloat").addEventListener(
 ========================================= */
 
 function updateContactDetails() {
-
   const phone = NEELAM.phone.trim();
   const email = NEELAM.email.trim();
   const instagram = NEELAM.instagram.trim();
@@ -347,11 +289,9 @@ function updateContactDetails() {
   let instagramURL = "";
 
   if (instagram) {
-
     instagramURL = instagram.startsWith("http")
       ? instagram
       : `https://www.instagram.com/${instagram.replace("@", "")}/`;
-
   }
 
   instagramText.textContent = instagram
@@ -377,7 +317,6 @@ function updateContactDetails() {
 
   document.getElementById("footerEmail").href =
     email ? `mailto:${email}` : "#";
-
 }
 
 updateContactDetails();
@@ -390,7 +329,6 @@ console.log("NEELAM Fine Jewellery website ready.");
 ========================================= */
 
 (() => {
-
   const gallery = document.getElementById("categoryGallery");
   const grid = document.getElementById("galleryGrid");
   const title = document.getElementById("galleryTitle");
@@ -401,29 +339,54 @@ console.log("NEELAM Fine Jewellery website ready.");
   if (!gallery || !grid || !title) return;
 
 
-  /* CATEGORY CONFIGURATION — MATCHES YOUR ACTUAL images FOLDERS */
+  /* CATEGORY CONFIGURATION */
 
   const categories = {
     necklaces: {
-      title: "Necklaces", folder: "NECK", prefixes: ["NEELAM_NECK"]
+      title: "Necklaces",
+      folder: "NECK",
+      prefixes: ["NEELAM_NECK"]
     },
+
     earrings: {
-      title: "Earrings", folder: "EAR", prefixes: ["NEELAM_EAR"]
+      title: "Earrings",
+      folder: "EAR",
+      prefixes: ["NEELAM_EAR"]
     },
+
     rings: {
-      title: "Rings", folder: "rings", prefixes: ["NEELAM_RING"]
+      title: "Rings",
+      folder: "rings",
+      prefixes: ["NEELAM_RING"]
     },
+
     bangles: {
-      title: "Bangles", folder: "BANGLES", prefixes: ["NEELAM_BANGLES", "Neelam_BANGLE"]
+      title: "Bangles",
+      folder: "BANGLES",
+      prefixes: ["NEELAM_BANGLES", "Neelam_BANGLE"]
     },
+
     bracelets: {
-      title: "Bracelets", folder: "bracelet", prefixes: ["NEELAM_bracelet"]
+      title: "Bracelets",
+      folder: "bracelet",
+      prefixes: ["NEELAM_bracelet"]
     },
+
     mangalsutra: {
-      title: "Mangalsutra & Pendants", folder: "mgs pendent", prefixes: ["NEELAM_mgs_pendent"]
+      title: "Mangalsutra & Pendants",
+      folder: "mgs pendent",
+      prefixes: ["NEELAM_mgs_pendent"]
     },
+
+    /* FIXED SETS COLLECTION */
+
     sets: {
-      title: "Sets", folder: "set", prefixes: ["NEELAM_set_00"], startAt: 11, compact: true
+      title: "Sets",
+      folder: "set",
+      prefixes: ["NEELAM_SET_.png"],
+      startAt: 1,
+      count: 9,
+      compact: true
     }
   };
 
@@ -432,44 +395,65 @@ console.log("NEELAM Fine Jewellery website ready.");
   let galleryLoadId = 0;
 
 
-  /* FIND CATEGORY IMAGES */
+  /* =========================================
+     FIND CATEGORY IMAGES
+  ========================================= */
 
   function tryImage(folder, prefix, number, compact = false) {
     const suffixes = compact
-      ? [String(number).padStart(2, "0")]
-      : [String(number).padStart(2, "0"), String(number), String(number).padStart(3, "0")];
+      ? [String(number)]
+      : [
+          String(number).padStart(2, "0"),
+          String(number),
+          String(number).padStart(3, "0")
+        ];
+
     const extensions = [".png", ".jpg", ".jpeg", ".webp"];
 
     return new Promise(resolve => {
       const candidates = [];
+
       suffixes.forEach(suffix => {
         extensions.forEach(ext => {
-          candidates.push(`images/${folder}/${prefix}${compact ? "" : "_"}${suffix}${ext}`);
+          candidates.push(
+            `images/${folder}/${prefix}${compact ? "" : "_"}${suffix}${ext}`
+          );
         });
-        // Also support the user's existing ring filenames, e.g. NEELAM_RING_.png06.png.
-        candidates.push(`images/${folder}/${prefix}_.png${suffix}.png`);
+
+        // Support existing ring filename patterns.
+        candidates.push(
+          `images/${folder}/${prefix}_.png${suffix}.png`
+        );
       });
+
       let index = 0;
       const img = new Image();
+
       img.onload = () => resolve(img);
+
       img.onerror = () => {
         index++;
-        if (index >= candidates.length) return resolve(null);
+
+        if (index >= candidates.length) {
+          return resolve(null);
+        }
+
         img.src = candidates[index];
       };
+
       img.src = candidates[index];
     });
   }
 
 
-  /* FULL PHOTO VIEWER */
+  /* =========================================
+     FULL PHOTO VIEWER
+  ========================================= */
 
   const viewer = document.createElement("div");
 
   viewer.className = "category-photo-viewer";
-
   viewer.setAttribute("role", "dialog");
-
   viewer.setAttribute("aria-modal", "true");
 
   const viewerImg = document.createElement("img");
@@ -490,42 +474,43 @@ console.log("NEELAM Fine Jewellery website ready.");
   document.body.appendChild(viewer);
 
 
-  /* NEELAM PY SIGNATURE TRANSITION */
+  /* =========================================
+     NEELAM PY SIGNATURE TRANSITION
+  ========================================= */
 
   const pyTransition = document.createElement("div");
 
   pyTransition.className = "py-transition";
 
-  pyTransition.innerHTML = '<div class="py-transition-content"><strong>Neelam</strong><small>1997</small></div>';
+  pyTransition.innerHTML =
+    '<div class="py-transition-content"><strong>Neelam</strong><small>1997</small></div>';
 
   pyTransition.setAttribute("aria-hidden", "true");
 
   document.body.appendChild(pyTransition);
 
 
-  /* CLOSE PHOTO VIEWER */
+  /* =========================================
+     CLOSE PHOTO VIEWER
+  ========================================= */
 
   function closeViewer() {
-
     viewer.classList.remove("is-open");
-
     viewerImg.removeAttribute("src");
-
   }
 
 
-  /* OPEN PHOTO VIEWER */
+  /* =========================================
+     OPEN PHOTO VIEWER
+  ========================================= */
 
   function openViewer(src, alt) {
-
     viewerImg.src = src;
-
     viewerImg.alt = alt;
 
     viewer.classList.add("is-open");
 
     viewerClose.focus();
-
   }
 
 
@@ -534,12 +519,10 @@ console.log("NEELAM Fine Jewellery website ready.");
   ========================================= */
 
   async function openCategory(key) {
-
     const category = categories[key];
 
     if (!category) return;
 
-    // Invalidate any category load or transition that was started earlier.
     const currentLoadId = ++galleryLoadId;
 
 
@@ -555,7 +538,6 @@ console.log("NEELAM Fine Jewellery website ready.");
 
     await new Promise(resolve => setTimeout(resolve, 760));
 
-    // A newer category click or Back/Close makes this opening obsolete.
     if (currentLoadId !== galleryLoadId) return;
 
     pyTransition.classList.remove("is-active");
@@ -571,10 +553,7 @@ console.log("NEELAM Fine Jewellery website ready.");
     title.textContent = category.title;
 
 
-    /* IMPORTANT FIX:
-       CLEAR OLD CATEGORY PHOTOS BEFORE LOADING NEW ONES.
-       THIS PREVENTS PHOTOS FROM DIFFERENT CATEGORIES MIXING.
-    */
+    /* CLEAR OLD CATEGORY PHOTOS */
 
     grid.innerHTML = "";
 
@@ -604,12 +583,19 @@ console.log("NEELAM Fine Jewellery website ready.");
     let found = 0;
 
     const firstNumber = category.startAt || 1;
-    for (let number = firstNumber; number <= 60; number++) {
 
+    const lastNumber = category.count
+      ? firstNumber + category.count - 1
+      : 60;
+
+    for (
+      let number = firstNumber;
+      number <= lastNumber;
+      number++
+    ) {
       let result = null;
 
       for (const prefix of category.prefixes) {
-
         result = await tryImage(
           category.folder,
           prefix,
@@ -617,15 +603,12 @@ console.log("NEELAM Fine Jewellery website ready.");
           !!category.compact
         );
 
-        // Stop this old scan before it can append into the current gallery.
         if (currentLoadId !== galleryLoadId) return;
 
         if (result) break;
-
       }
 
       if (!result) continue;
-
 
       found++;
 
@@ -659,39 +642,30 @@ console.log("NEELAM Fine Jewellery website ready.");
       /* OPEN FULL IMAGE ON CLICK */
 
       tile.addEventListener("click", () => {
-
         openViewer(result.src, img.alt);
-
       });
 
-
       grid.appendChild(tile);
-
     }
 
 
-    // Do not let an obsolete scan update the current gallery state.
     if (currentLoadId !== galleryLoadId) return;
+
 
     /* SHOW EMPTY MESSAGE IF NO PHOTOS FOUND */
 
     if (found === 0 && empty) {
-
       empty.hidden = false;
-
     }
 
 
     /* SHOW GALLERY GRID */
 
     requestAnimationFrame(() => {
-
       if (currentLoadId !== galleryLoadId) return;
 
       grid.classList.add("is-ready");
-
     });
-
   }
 
 
@@ -700,9 +674,8 @@ console.log("NEELAM Fine Jewellery website ready.");
   ========================================= */
 
   function closeGallery() {
-
-    // Cancel any pending transition or image scan.
     galleryLoadId++;
+
     pyTransition.classList.remove("is-active");
 
     gallery.classList.remove("is-open");
@@ -712,11 +685,8 @@ console.log("NEELAM Fine Jewellery website ready.");
     document.body.style.overflow = "";
 
     if (previousFocus && previousFocus.focus) {
-
       previousFocus.focus();
-
     }
-
   }
 
 
@@ -725,15 +695,11 @@ console.log("NEELAM Fine Jewellery website ready.");
   ========================================= */
 
   document.querySelectorAll("[data-gallery]").forEach(card => {
-
     card.addEventListener("click", event => {
-
       event.preventDefault();
 
       openCategory(card.dataset.gallery);
-
     });
-
   });
 
 
@@ -751,32 +717,25 @@ console.log("NEELAM Fine Jewellery website ready.");
   viewerClose.addEventListener("click", closeViewer);
 
   viewer.addEventListener("click", event => {
-
     if (event.target === viewer) {
-
       closeViewer();
-
     }
-
   });
 
 
-  /* ESCAPE KEY SUPPORT */
+  /* =========================================
+     ESCAPE KEY SUPPORT
+  ========================================= */
 
   document.addEventListener("keydown", event => {
-
     if (event.key !== "Escape") return;
 
     if (viewer.classList.contains("is-open")) {
-
       closeViewer();
 
     } else if (gallery.classList.contains("is-open")) {
-
       closeGallery();
-
     }
-
   });
 
 })();
